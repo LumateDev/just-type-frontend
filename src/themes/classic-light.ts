@@ -1,4 +1,4 @@
-import type { Theme } from './types'
+import type { Theme } from './types';
 
 const classicLight: Theme = {
   id: 'classic-light',
@@ -48,6 +48,6 @@ const classicLight: Theme = {
   },
 
   radius: '0.625rem',
-}
+};
 
-export default classicLight
+export default classicLight;

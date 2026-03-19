@@ -1,7 +1,7 @@
-import { watch } from 'vue'
-import { storeToRefs } from 'pinia'
-import { useThemeStore } from '@/stores/theme'
-import { getThemeById, DEFAULT_THEME_ID, type Theme } from '@/themes'
+import { watch } from 'vue';
+import { storeToRefs } from 'pinia';
+import { useThemeStore } from '@/stores/theme';
+import { getThemeById, DEFAULT_THEME_ID, type Theme } from '@/themes';
 
 const VAR_MAP = {
   background: '--background',
@@ -42,43 +42,43 @@ const VAR_MAP = {
   typedCorrect: '--typed-correct',
   typedError: '--typed-error',
   textUpcoming: '--text-upcoming',
-} satisfies Record<keyof Theme['cssVars'], string>
+} satisfies Record<keyof Theme['cssVars'], string>;
 
 function applyTheme(theme: Theme) {
-  const root = document.documentElement
+  const root = document.documentElement;
 
   for (const [key, cssVar] of Object.entries(VAR_MAP)) {
-    const value = theme.cssVars[key as keyof Theme['cssVars']]
-    root.style.setProperty(cssVar, value)
+    const value = theme.cssVars[key as keyof Theme['cssVars']];
+    root.style.setProperty(cssVar, value);
   }
 
-  root.style.setProperty('--radius', theme.radius ?? '0.625rem')
-  root.setAttribute('data-theme', theme.id)
+  root.style.setProperty('--radius', theme.radius ?? '0.625rem');
+  root.setAttribute('data-theme', theme.id);
 }
 
 export function useTheme() {
-  const store = useThemeStore()
-  const { currentThemeId } = storeToRefs(store)
+  const store = useThemeStore();
+  const { currentThemeId } = storeToRefs(store);
 
-  const root = document.documentElement
-  root.classList.add('no-transitions')
+  const root = document.documentElement;
+  root.classList.add('no-transitions');
 
-  const initial = getThemeById(currentThemeId.value) || getThemeById(DEFAULT_THEME_ID)!
-  applyTheme(initial)
+  const initial = getThemeById(currentThemeId.value) || getThemeById(DEFAULT_THEME_ID)!;
+  applyTheme(initial);
 
   requestAnimationFrame(() => {
     requestAnimationFrame(() => {
-      root.classList.remove('no-transitions')
-    })
-  })
+      root.classList.remove('no-transitions');
+    });
+  });
 
   watch(currentThemeId, (newId) => {
-    const theme = getThemeById(newId)
-    if (theme) applyTheme(theme)
-  })
+    const theme = getThemeById(newId);
+    if (theme) applyTheme(theme);
+  });
 
   return {
     currentThemeId,
     setTheme: store.setTheme,
-  }
+  };
 }

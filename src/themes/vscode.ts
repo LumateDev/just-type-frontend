@@ -1,4 +1,4 @@
-import type { Theme } from './types'
+import type { Theme } from './types';
 
 const vscode: Theme = {
   id: 'vscode',
@@ -48,6 +48,6 @@ const vscode: Theme = {
   },
 
   radius: '0.375rem',
-}
+};
 
-export default vscode
+export default vscode;

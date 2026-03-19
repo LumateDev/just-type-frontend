@@ -7,5 +7,5 @@
 </template>
 
 <script setup lang="ts">
-import ThemeSelector from '@/components/settings/ThemeSelector.vue'
+import ThemeSelector from '@/components/settings/ThemeSelector.vue';
 </script>
